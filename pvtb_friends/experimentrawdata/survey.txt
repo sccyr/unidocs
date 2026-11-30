@@ -1,0 +1,113 @@
+## Entire PVTB experiment with surveys put together.
+
+## Questionnaire Scales
+scale: epworth
+- {score=0} Would never nod off (no sleep onset)
+- {score=1} Slight chance of nodding of (>= 1hr sleep onset)
+- {score=2} Moderate chance of nodding off (> 1hr sleep onset)
+- {score=3} High chance of nodding off (<10 mins sleep onset)
+
+scale: execprob
+- no problems experienced
+- a few problems experienced
+- more than a few problems experienced
+- a great many problems experienced
+
+## Intro Questions
+page: begin
+
+l: Info1
+t: textline
+q: Please enter your first name, current date (MM/DD/YYYY) and time (24hr, hh:mm:ss)
+- {required} Name
+- {required} Date
+- {required} Time
+
+l: Info2
+t: textline
+q: Please enter any additional information that may affect how awake or tired you may be right now. <br>
+(e.g., how long have you been awake, any strenous activities done, when and what did you eat last, medications that may affect wakefulness, are you sick?)
+- {required} Answer
+
+l: Info3
+t: radio
+q: Would you consider yourself to be awake or tired right now? <br>
+<b>Remember:</b><br>
+You have to do this study TWICE under BOTH conditions for proper analysis.
+- Awake
+- Tired
+
+page: end
+
+## Adapted Epworth Scale Survey
+page: begin
+
+l: msg_ep
+t: info
+q: <b>Below is an assessment of your current wakefulness status. Please read the answer choices carefully and to the best of your ability.</b><br>
+
+l: gsqs
+t: scale epworth
+o: buildup
+q: This is a modified version of the Epworth Sleepiness Scale meant to assess your PRESENT state. How likely are you to nod off or fall asleep in the following situations RIGHT NOW?<br>
+- Sitting and reading.
+- Watching TV.
+- Sitting inactive in a public place. (e.g., in a public place (e.g., in a meeting, theater, or dinner event)
+- As a passenger in a car for an hour or more without stopping for a break
+- Lying down to rest when circumstances permit 
+- Sitting and talking to someone 
+- Sitting quietly after a meal without alcohol
+- In a car, while stopped for a few minutes in traffic or at a light 
+
+page: end
+
+## Adapted Exec Scale Survey
+page: begin
+
+l: msg_exec
+t: info
+q: <b>Below is an assessment of how you view your CURRENT executive functioning capabilities. Please read the answer choices carefully and to the best of your ability.</b><br>
+
+l: webexec
+t: scale execprob
+q: Please rate the extent to which you are struggling in the following areas at this CURRENT MOMENT.<br>
+- Do you find it difficult to keep your attention on a particular task?
+- Do you find yourself having problems concentrating on a task?
+- Do you have difficulty carrying out more than one task at a time?
+- Do you tend to “lose” your train of thoughts?
+- Do you have difficulty seeing through something that you have started?
+- Do you find yourself acting on “impulse”?
+
+page: end
+
+## Experiment Portion
+
+l: msg_exp
+t: info
+q: <b>This is the experiment part of the study. You will land on the instructions page (you're basically clicking your B-key upon seeing a yellow timer appear on the screen).</b><br>
+<b><font color='red'>PLEASE NOTE:</font></b>
+<ul>
+<li>The software may not detect your B-key clicks, so I suggest double-clicking the B-key when reacting. 
+<li>The experiment will start AS SOON AS YOU CLICK SPACE after reading the instruction page. PLEASE BE READY TO REACT.
+</ul>
+
+l: Experiment
+t: experiment
+- pvtb_public
+
+## Feedback & Pre-ending Screen
+
+## Score Calculation
+l: epwScore
+t: set
+- calc $gsqs.2 + $gsqs.3 + $gsqs.4 + $gsqs.5 + $gsqs.6 + $gsqs.7 + $gsqs.8
+
+l: execScore
+t: set
+- sum $webexec
+
+l: feedback
+t: info
+q: Your score on the modified Epworth scale is: {$epwScore}<br>
+Your score on the executive function scale is: {$execScore}<br>
+You can obtain copies of your survey and experiment scores from Shane.
