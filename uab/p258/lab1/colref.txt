@@ -13,4 +13,4 @@ Column Meaning
 
 7 Status (1=correct, 2=wrong, 3=timeout)
 
-8Response time (milliseconds)
+8 Response time (milliseconds)
