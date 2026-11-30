@@ -1,0 +1,16 @@
+Column Meaning
+1 name of block
+
+2 name of the word (e.g., "yellow")
+
+3 the color the word is printed in (e.g., "red")
+
+4 Stroop color match (1=compatible, 0=incompatible)
+
+5 tablerow number
+
+6 the pressed key number
+
+7 Status (1=correct, 2=wrong, 3=timeout)
+
+8Response time (milliseconds)
