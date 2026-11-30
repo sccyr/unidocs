@@ -1,0 +1,31 @@
+Name of response | Type    |	Meaning
+Match            | Correct |  Participant correctly pressed the m key because the letter matches the letter of 2 trials ago
+
+False Alarm      | Error   |  Participant pressed m key wrongly, because the letter 2 trials ago was a different one
+
+Miss             | Error   |Participant did not press m key, but they should have because the letter 2 trials ago was the same
+
+Colum	Meaning
+1 - Blocknumber (the number of the block, there are 3 blocks)
+
+2 - Trial number (the number of the trial)
+
+3 - Type of trial (1=a matching stimulus ; 0=a non-matching stimulus)
+
+4 - Score (1 means correct, 0 means incorrect)
+
+5 - Match (1 means participants matched correctly, 0 otherwise; only meaningful on match trials)
+
+6 - Miss (1 means participants missed, 0 otherwise; only meaningful on non-matching trials)
+
+7 - False Alarm (1 means participants wrongly pressed button, 0 otherwise; only meaningful on non-matching trials)
+
+8 - Reaction Time
+
+9 - Memory (a variable used internally)
+
+10 - Current letter (the current letter, a number between 1 and 15, representing letterA, etc)
+
+11 - nback1 (the letter 1 trial ago, a number between 1 and 15, representing with letterA, etc)
+
+12 - nback2 (the letter 2 trials ago, a number between 1 and 15, representing with letterA, etc)
